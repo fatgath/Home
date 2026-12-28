@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home</title>
+<base target="_blank">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12161d);--ink:light-dark(#10151e,#e6eaf0);--soft:light-dark(#596273,#9aa5b6);--line:light-dark(#d5dae2,#2d3543);--field:light-dark(#f1f3f6,#1c222d);--hot:light-dark(#b3301a,#ff9478);--uva:light-dark(#b85000,#ff9c4a);--link:light-dark(#0b4f9e,#8dbdf5)}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:2px 6px;color:var(--link);border-radius:4px}
+button:hover,a:hover{background:var(--field)}
+input,select,textarea{border:1px solid var(--line);border-radius:4px;background:var(--field);padding:3px 6px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+a{color:var(--link);text-decoration:none}
+[hidden]{display:none!important}
+.soft{color:var(--soft)}.hot{color:var(--hot);font-weight:600}
+#bar{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+#time{font-size:24px;font-weight:700;line-height:1.1;margin:0}
+#q{display:flex;gap:4px;flex:1 1 340px}#term{flex:1;height:32px;font-size:15px}
+#calc{font-weight:700;align-self:center;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.35fr) minmax(0,.8fr);align-items:start}.f main{grid-template-columns:minmax(0,3.55fr) minmax(0,.8fr)}
+#local{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:0 20px;align-items:start}
+#tabs{display:flex;border-bottom:2px solid var(--ink)}#tabs button{flex:1 1 0;border-radius:0;padding:6px;color:var(--ink);background:var(--field);border-right:1px solid var(--line)}
+#tabs button{--c:#1f4e96;--t:#fff;background:color-mix(in srgb,var(--c) 20%,var(--bg));border-top:4px solid var(--c)}#tabs button:nth-child(2){--c:#f2b705;--t:#1b1500}#tabs button:nth-child(3){--c:#861f41}#tabs button:nth-child(4){--c:#23713a}
+#tabs button:hover{background:color-mix(in srgb,var(--c) 38%,var(--bg))}#tabs [aria-selected=true],#tabs [aria-selected=true]:hover{background:var(--c);color:var(--t);font-weight:700}
+#obS .head{margin-top:10px}#obs li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px}#obs li>:first-child{white-space:nowrap}#obs a:visited{color:var(--soft)}#news li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;align-items:baseline}#news a:visited{color:var(--soft)}
+#news i{font-style:normal;font-size:13px;white-space:nowrap}
+#fin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#daily{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 20px}#mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#fin iframe{display:block;width:100%;border:0;color-scheme:normal}
+#tm{margin-top:4px}#tm>div{margin-bottom:6px}
+#tm h3{font-size:14px;margin:0;padding:2px 6px;color:#fff}#tm .uva h3{background:var(--uva)!important;color:var(--bg)}.uv b,.uva td b{font-weight:400}.uv td,.uv a,.uva td,.uva a,.uv .hot,.uva .hot{color:var(--uva)}
+#sc td{white-space:nowrap;padding:1px 3px}#sc td:first-child{padding-left:0}#sc .li{font-size:13px;text-align:left}#sc tr:not(.uv) .li{color:var(--soft)}#sc .lv{font-size:20px;line-height:1.2}#sc .lvr td{padding-block:3px}#sc .lvr td:nth-child(-n+3),#sc .lvr .tag{font-size:17px}#sc .lvr td:nth-child(5){font-size:13px}#sc td.o{width:99%;max-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}#sc tr.s td{max-width:0;overflow:hidden;text-overflow:ellipsis;background:var(--field);font-weight:600;padding-left:4px}
+.tag{display:inline-block;font-size:13px;line-height:1.2;padding:0 4px;color:#fff;border-radius:3px}
+#sN li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px}#sN a:visited{color:var(--soft)}
+[data-u]{cursor:pointer}[data-u]:hover{background:var(--field)}.pl a b{color:inherit}.pl{margin-bottom:8px}.wn{display:flex;gap:8px;align-items:center}.wn svg{flex:none;width:52px;height:52px}.pl td,.pl th{white-space:nowrap;padding-block:1px}#up td:last-child{white-space:nowrap}
+main>div{padding:0 12px 10px;border-left:1px solid var(--line);min-height:calc(100vh - 84px)}main>div:first-child{border:0}
+.head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 3px;border-bottom:2px solid var(--ink);min-height:24px}
+h2{font-size:14px;margin:0}
+table{border-collapse:collapse;width:100%}td,th{padding:1.5px 4px;text-align:right;font-weight:400;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;padding-left:0}td.l,th.l{text-align:left}th{color:var(--soft)}
+ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--line);padding:2px 0}
+#fr li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px}
+#fr a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#addT{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;margin:4px 0}#newT{grid-column:1/-1}
+#list li{display:flex;gap:6px;align-items:center}#list label{flex:1;display:flex;gap:6px;overflow-wrap:anywhere}#list input{flex:none;margin:2px 0}
+#list .done{color:var(--soft);text-decoration:line-through}
+#notes{width:100%;height:130px;resize:vertical;display:block;margin-top:4px}
+dialog{border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));padding:14px}dialog::backdrop{background:#0008}
+dialog label{display:grid;grid-template-columns:130px 1fr;gap:6px;align-items:center;margin-top:6px}
+#hits button{display:block}
+/* section borders */
+:root{--rule:light-dark(#8791a2,#5a6680)}
+main,#local,#fin{align-items:stretch}main>div{border-left:2px solid var(--rule)}
+.head{margin:0 -12px 4px;padding:2px 12px;height:30px;background:var(--field);border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}
+.head:not(:first-child){margin-top:10px}main>div>.head:first-child,#local>section>.head:first-child,#daily .head{border-top:0}
+#local,#fin{gap:0;margin:0 -12px -10px}#local>section,#fin>section{padding:0 12px 10px}#local>section+section,#fin>section+section+section{border-left:2px solid var(--rule)}
+#fin>#daily{padding:0;gap:0}#daily>div{padding:0 12px 10px}#daily>div+div{border-left:2px solid var(--rule)}
+.pl+.pl{border-top:2px solid var(--rule);margin:8px -12px 0;padding:6px 12px 0}#lt,#rc{border-top:2px solid var(--rule)}#sc tr.wb :is(td,a,b,span:not(.tag)){color:var(--soft);font-weight:400}#sc tr.wb .tag{opacity:.7}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}#fin{grid-template-columns:repeat(2,minmax(0,1fr))}main>div{min-height:0}main>div:first-child{grid-column:1/-1}main>div:nth-child(2){border:0}}
+@media(max-width:600px){main,.f main,#daily{grid-template-columns:minmax(0,1fr)}#local>section+section,#fin>section+section+section,#daily>div+div{border-left:0}#local>section+section>.head:first-child,#daily>div+div>.head,main>div+div>.head:first-child{border-top:2px solid var(--rule)}main>div{border:0}#local,#fin{grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse){.head{height:auto}button{min-height:40px}input,select,textarea{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1 id="time">&nbsp;</h1><span id="date"></span>
+  <form id="q"><input id="term" autofocus autocomplete="off" aria-label="Search, address or math" placeholder="Search, address, or math (1.03*48250)"><output id="calc"></output><select id="engine" aria-label="Search engine"></select><button>Go</button></form>
+  <span id="clocks" class="soft"></span><span id="upd" class="soft"></span><button id="set" type="button">Settings</button>
+</div>
+<div id="tabs" role="tablist" aria-label="Places"></div>
+<main>
+  <div>
+    <div id="local" role="tabpanel">
+      <section><div class="head"><h2>News</h2><button id="ref" type="button">Refresh</button></div><div id="nErr" class="soft"></div><ul id="news"></ul><div id="obS" hidden><div class="head"><h2>Obituaries</h2></div><div id="oErr" class="soft"></div><ul id="obs"></ul></div></section>
+      <section><div class="head"><h2>Today's weather</h2><button id="loc" type="button">Edit tab</button></div><div id="wx"></div><div class="head"><h2>Forecast</h2></div><div id="wf"></div></section>
+    </div>
+    <div id="fin" role="tabpanel" hidden>
+      <section id="daily">
+        <div><div class="head"><h2>S&amp;P 500, daily</h2></div><div id="tvS"></div></div>
+        <div><div class="head"><h2>Latest session</h2><a href="https://www.tradingview.com/">Charts by TradingView</a></div><div id="mini"><div id="tvA"></div><div id="tvD"></div><div id="tvX"></div><div id="tvR"></div></div></div>
+      </section>
+      <section>
+        <div class="head"><h2>Markets</h2><button id="finEd" type="button">Edit symbols</button></div><div id="tvQ"></div>
+        <div class="head"><h2>Chart</h2><form id="symF"><input id="sym" size="12" autocomplete="off" aria-label="Ticker to chart" placeholder="Ticker"><button>Show</button></form></div><div id="tvC"></div>
+      </section>
+      <section>
+        <div class="head"><h2>Rates and currency</h2></div><table id="rates"></table>
+        <div class="head"><h2>US economic calendar</h2></div><div id="tvE"></div>
+        <div class="head"><h2>Federal Register: NSF, OMB</h2></div><ul id="fr"></ul>
+      </section>
+      <section>
+        <div class="head"><h2>Market news</h2></div><div id="tvN"></div>
+        <div class="head"><h2>Wolf Street</h2></div><ul id="wolf"></ul>
+      </section>
+    </div>
+  </div>
+  <div id="sc">
+    <div class="head"><h2>Scores</h2><span><button id="sAll" type="button" aria-expanded="false">All scores</button><button id="sRef" type="button">Refresh</button></span></div>
+    <div id="sErr" class="soft"></div>
+    <table id="nx"></table><table id="lt" style="margin-top:4px"></table><table id="rc" style="margin-top:4px"></table><div id="tm" hidden></div>
+    <div class="head"><h2 id="sH"></h2></div><ul id="sN"></ul>
+  </div>
+  <div>
+    <div class="head"><h2 id="tT">Tasks</h2><button id="clear" type="button">Clear done</button></div>
+    <form id="addT"><input id="newT" autocomplete="off" aria-label="New task" placeholder="Task"><input id="newD" type="date" aria-label="Due date, optional"><button>Add</button></form>
+    <ul id="list"></ul>
+    
+    <div class="head"><h2>Coming up</h2></div><table id="up"></table>
+    <div class="head"><h2>Notes</h2></div><textarea id="notes" aria-label="Notes" placeholder="Saved as you type"></textarea>
+  </div>
+</main>
+<dialog id="dlg" aria-labelledby="dT">
+  <h2 id="dT">Settings</h2>
+  <div id="perTab"><h2 style="margin-top:10px">This tab</h2>
+  <label>Tab name<input id="sTab" autocomplete="off"></label>
+  <div id="sPl"></div>
+  <label>Add a weather city<input id="sCity" autocomplete="off" placeholder="City, then Enter"></label><div id="hits" role="status"></div>
+  <label style="grid-template-columns:1fr">News sites, one per line: Name | address.  WordPress sites, their category pages, and RSS feeds work.<textarea id="sNews" rows="5" wrap="off"></textarea></label>
+  </div>  <label id="perFin" style="grid-template-columns:1fr">Market symbols, one per line: Group | EXCHANGE:SYMBOL | Name<textarea id="sSym" rows="12" wrap="off"></textarea></label>
+  <h2 style="margin-top:12px">Whole page</h2>
+  <label>Units<select id="sUnit"><option value="fahrenheit">°F, mph</option><option value="celsius">°C, km/h</option></select></label>
+  <label>Fiscal year starts<select id="sFy"></select></label>
+  <p><button id="exp" type="button">Save backup</button><button id="imp" type="button">Restore backup</button><button id="close" type="button">Done</button></p>
+  <p id="msg" role="status" class="soft">Weather: Open-Meteo.  Alerts: National Weather Service.  Scores: ESPN.  Betting lines: DraftKings, through ESPN.  Markets: TradingView; stock quotes are delayed.  Policy rates: New York Fed.  <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a></p>
+  <input id="file" type="file" accept=".json" hidden>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const ENG={Google:'https://www.google.com/search?q=',Bing:'https://www.bing.com/search?q=',DuckDuckGo:'https://duckduckgo.com/?q=',Scholar:'https://scholar.google.com/scholar?q='};
+const ZONES=[['ET','America/New_York'],['Socorro','America/Denver'],['Santiago','America/Santiago'],['UTC','UTC']];
+// Starting content.  Edits made on the page are saved in this browser and override it.
+const DEF={unit:'fahrenheit',fy:9,engine:'Google',tab:0,tabs:[
+ {n:'Charlottesville',p:[{name:'Charlottesville',lat:38.0293,lon:-78.4767,us:true},{name:'Harrisonburg',lat:38.4496,lon:-78.8689,us:true}],
+  s:[['Cville Tomorrow','https://www.cvilletomorrow.org/'],['C-VILLE','https://c-ville.com/'],['Hburg Citizen','https://hburgcitizen.com/'],['Cville Right Now','https://cvillerightnow.com/news/sections/local/'],['CBS19','https://news.google.com/rss/search?q=site:cbs19news.com+when:4d&hl=en-US&gl=US&ceid=US:en'],['NBC29','https://www.29news.com/arc/outboundfeeds/rss/category/news/?outputType=xml'],['WHSV','https://www.whsv.com/arc/outboundfeeds/rss/category/news/?outputType=xml']]},
+ {n:'New Mexico',p:[{name:'Socorro',lat:34.0584,lon:-106.8914,us:true},{name:'Albuquerque',lat:35.0844,lon:-106.6504,us:true}],
+  s:[['KRQE','https://www.krqe.com/'],['NM Political Report','https://nmpoliticalreport.com/'],['NM In Depth','https://nmindepth.com/']]},
+ {n:'Southwest VA',p:[{name:'Blacksburg',lat:37.2296,lon:-80.4139,us:true},{name:'Radford',lat:37.1318,lon:-80.5764,us:true}],
+  s:[['Cardinal News','https://cardinalnews.org/category/new-river-valley-news/'],['NRV News','https://nrvnews.com/'],['News Messenger','https://montcova.com/'],['WFXR','https://www.wfxrtv.com/category/new-river-valley/'],['PC Patriot','https://pcpatriot.com/category/news/'],['WDBJ7','https://www.wdbj7.com/arc/outboundfeeds/rss/category/news/?outputType=xml&size=20'],['WSLS 10','https://www.wsls.com/arc/outboundfeeds/rss/category/news/local/?outputType=xml']]}],notes:'',chart:'NASDAQ:QQQ',syms:[['Indexes','FOREXCOM:SPXUSD','S&P 500'],['Indexes','FOREXCOM:DJI','Dow 30'],['Indexes','FOREXCOM:NSXUSD','Nasdaq 100'],['Indexes','AMEX:IWM','Russell 2000 ETF'],
+ ['Bonds','NASDAQ:SHY','Treasury 1-3 yr ETF'],['Bonds','NASDAQ:IEF','Treasury 7-10 yr ETF'],['Bonds','NASDAQ:TLT','Treasury 20+ yr ETF'],['Bonds','NASDAQ:BND','Total bond ETF'],
+ ['Commodities','AMEX:GLD','Gold ETF'],['Commodities','AMEX:USO','Oil ETF']],todos:[]};
+const get=k=>{try{return JSON.parse(localStorage.getItem('home.'+k))}catch{return null}};
+const put=(k,v)=>{try{localStorage.setItem('home.'+k,JSON.stringify(v))}catch{}};
+const FIVE=29e4; // everything refreshes every 5 minutes; just under, so a tick never skips
+const S={};const load=k=>S[k]=get(k)??structuredClone(DEF[k]);for(const k in DEF)load(k);
+const save=k=>put(k,S[k]);
+// Adds sources introduced in later versions to tabs that were already customized, once each.
+if((get('v')||0)<2){const old=get('v')||0;for(const [i,names] of [[0,['Cville Right Now','CBS19','NBC29','WHSV']],[2,['PC Patriot','WDBJ7','WSLS 10']]]){const D=DEF.tabs[i],t=S.tabs.find(t=>t.n==D.n)||S.tabs[i];if(!t)continue;
+ for(const x of D.s)if(names.includes(x[0])&&!(old&&x[0]==names[0])&&!t.s.some(y=>y[1]==x[1]))t.s.push([...x])}if(get('tabs'))save('tabs');put('v',2)}
+let last='';
+const url=u=>{u=String(u??'').trim();if(!u)return'';if(!/^[a-z][a-z\d+.-]*:/i.test(u)||/^[^/]+:\d+(\/|$)/.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch{return''}};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+
+function hols(y){const nth=(m,w,n)=>{const f=new Date(y,m,1).getDay();return new Date(y,m,1+(w-f+7)%7+7*(n-1))},l=new Date(y,5,0);
+ const fix=(m,d)=>{const x=new Date(y,m,d),w=x.getDay();return new Date(y,m,d+(w==6?-1:w==0?1:0))};
+ return [["New Year's Day",fix(0,1)],['MLK Day',nth(0,1,3)],["Washington's Birthday",nth(1,1,3)],['Memorial Day',new Date(y,4,31-(l.getDay()+6)%7)],['Juneteenth',fix(5,19)],['Independence Day',fix(6,4)],['Labor Day',nth(8,1,1)],['Columbus Day',nth(9,1,2)],['Veterans Day',fix(10,11)],['Thanksgiving',nth(10,4,4)],['Christmas',fix(11,25)]].map(([n,d])=>[n,key(d)])}
+const allHols=y=>[...hols(y-1),...hols(y),...hols(y+1)];
+
+function clock(){
+ const d=new Date();$('time').textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ $('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('clocks').textContent=ZONES.map(([n,z])=>n+' '+d.toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit'})).join('  ·  ');
+ if(key(d)!==last){last=key(d);dates()}
+}
+function dates(){
+ const n=new Date(),y=n.getFullYear(),m=n.getMonth(),f=+S.fy,sy=m>=f?y:y-1,T=key(n),t=day(T);
+ const a=day(key(new Date(sy,f,1))),b=day(key(new Date(sy+1,f,1))),p=(m-f+12)%12,q=Math.floor(p/3);
+ const H=allHols(y),hs=new Set(H.map(h=>h[1]));
+ const L=[...H.map(([w,k])=>[k,w,'']),...S.todos.filter(x=>!x.d&&x.due).map(x=>[x.due,x.t,'hot'])];
+ L.push([key(new Date(y,m+1,0)),p%3==2?(p==11?'Fiscal year end':`Q${q+1} end`):`P${p+1} end`,'']);
+ for(let i=q+(p%3==2?1:0);i<4;i++)L.push([key(new Date(sy,f+3*(i+1),0)),i==3?'Fiscal year end':`Q${i+1} end`,'']);
+ $('up').innerHTML=L.filter(x=>day(x[0])>=t||x[2]).sort((x,z)=>x[0]<z[0]?-1:1).slice(0,7).map(([k,w,h])=>{const g=day(k)-t;return `<tr><td style="white-space:nowrap">${nice(k).slice(0,3)} ${+k.slice(5,7)}/${+k.slice(8)}</td><td class="l ${h}">${esc(w)}</td><td class="${g<0?'hot':''}">${g<0?-g+'d ago':g?g+'d':'today'}</td></tr>`}).join('');
+}
+
+function todos(){
+ const T=key(new Date()),o=S.todos.map((t,i)=>[t,i]).sort(([a],[b])=>a.d-b.d||(a.due||'9')<(b.due||'9')&&-1||((a.due||'9')>(b.due||'9')?1:0));
+ $('list').innerHTML=o.map(([t,i])=>`<li><label class="${t.d?'done':''}"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}>${esc(t.t)}</label>${t.due?`<span class="${!t.d&&t.due<=T?'hot':'soft'}">${nice(t.due)}</span>`:''}<button data-i="${i}" aria-label="Delete ${esc(t.t)}">×</button></li>`).join('');
+ const n=S.todos.filter(t=>!t.d).length;$('tT').textContent=`Tasks (${n} open)`;$('clear').hidden=n==S.todos.length;dates();
+}
+const setT=()=>{save('todos');todos()};
+$('addT').onsubmit=e=>{e.preventDefault();const t=$('newT').value.trim();if(!t)return;S.todos.push({t,d:false,due:$('newD').value});$('newT').value=$('newD').value='';setT();$('newT').focus()};
+$('list').addEventListener('change',e=>{S.todos[e.target.dataset.i].d=e.target.checked;setT()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.todos.splice(b.dataset.i,1);setT()}});
+$('clear').onclick=()=>{S.todos=S.todos.filter(t=>!t.d);setT()};
+$('notes').oninput=e=>{S.notes=e.target.value;save('notes')};
+
+// Arithmetic: + - * / ^ ( ), commas and $ ignored, 5% = 0.05.
+function calc(s){s=s.replace(/^=|[$,\s]/g,'');if(!/\d/.test(s)||!/[-+*\/^%(]/.test(s.slice(1))||/^[\d-]+$/.test(s)&&/-.*-/.test(s)||/[^\d.+\-*\/^%()]/.test(s))return null;let i=0;
+ const at=()=>{let v;if(s[i]=='('){i++;v=add();if(s[i++]!=')')throw 0}else{const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;v=+m[0]}while(s[i]=='%'){i++;v/=100}return v};
+ const pw=()=>{const v=at();if(s[i]=='^'){i++;return v**un()}return v};
+ const un=()=>s[i]=='-'?(i++,-un()):s[i]=='+'?(i++,un()):pw();
+ const mul=()=>{let v=un();while(s[i]=='*'||s[i]=='/')v=s[i++]=='*'?v*un():v/un();return v};
+ const add=()=>{let v=mul();while(s[i]=='+'||s[i]=='-')v=s[i++]=='+'?v+mul():v-mul();return v};
+ try{const v=add();return i==s.length&&isFinite(v)?v:null}catch{return null}}
+$('engine').innerHTML=Object.keys(ENG).map(k=>`<option>${k}</option>`).join('');
+$('engine').onchange=e=>{S.engine=e.target.value;save('engine');$('term').focus()};
+$('term').oninput=()=>{const t=$('term').value.trim().toLowerCase(),v=calc(t);$('calc').textContent=v===null?'':'= '+v.toLocaleString('en-US',{maximumFractionDigits:6});};
+$('q').onsubmit=e=>{e.preventDefault();const t=$('term').value.trim();if(!t)return;const v=calc(t.toLowerCase());
+ if(v!==null){$('term').value=String(+v.toPrecision(15));$('term').select();return}
+ const addr=/^https?:\/\//i.test(t)||(!/\s/.test(t)&&/^([a-z\d-]+\.)+[a-z]{2,}(:\d+)?([/?#]|$)/i.test(t));
+ location.href=(addr&&url(t))||ENG[S.engine]+encodeURIComponent(t)};
+
+const icon=(c,day)=>{const cloud=(f,y=0)=>`<path transform="translate(0 ${y})" fill="${f}" d="M14 36a8 8 0 0 1 .6-16 11 11 0 0 1 21-2A9 9 0 0 1 35 36Z"/>`,
+ sun=(x,y,r)=>`<g fill="#f5a800" stroke="#f5a800" stroke-width="3" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="${r}"/>${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y-r-4}v-3"/>`).join('')}</g>`,
+ moon=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" fill="#8ea2d8" d="M4-14A14 14 0 1 0 14 4 11 11 0 0 1 4-14Z"/>`,
+ bits=(d,f)=>`<path d="${d}" stroke="${f}" stroke-width="3" stroke-linecap="round" fill="none"/>`,G='#93a0b3',D='#6d7b90',B='#2f7fd6';
+ const b=c==0?(day?sun(24,24,10):moon(23,25,1.25)):c<3?(day?sun(31,16,7):moon(32,15,.8))+cloud(G,5):c==3?cloud(G,1):c<50?cloud(G,-6)+bits('M8 36h32M12 43h24',G)
+  :c<60?cloud(G,-6)+bits('M17 36v2M25 40v2M33 36v2',B):c<70||c>79&&c<83?cloud(D,-6)+bits('M17 35l-2 7M26 35l-2 7M35 35l-2 7',B):c<80||c<90?cloud(G,-6)+bits('M16 37h.1M24 42h.1M32 37h.1M16 45h.1M32 45h.1','#5fa8e0')
+  :cloud(D,-6)+'<path fill="#f5a800" d="M26 29l-9 11h6l-3 8 10-12h-6l4-7Z"/>';
+ return `<svg viewBox="0 0 48 48" role="img" aria-label="${sky(c)}">${b}</svg>`};
+const sky=c=>c==0?'Clear':c<3?'Pt cloudy':c==3?'Overcast':c<50?'Fog':c<60?'Drizzle':c<70?'Rain':c<80?'Snow':c<83?'Showers':c<90?'Snow shwr':'T-storms';
+const hr=s=>{const h=+s.slice(11,13);return (h%12||12)+(h<12?' AM':' PM')},hm=s=>`${+s.slice(11,13)%12||12}:${s.slice(14,16)}`;
+const pid=p=>[p.lat,p.lon,S.unit].join(),cur=()=>S.tabs[S.tab]||S.tabs[0];
+// Where a click goes: conditions, alerts and hours to the National Weather Service, the forecast to Wunderground's 10-day.  Outside the US, Windy.
+const ST=Object.fromEntries('Alabama AL,Alaska AK,Arizona AZ,Arkansas AR,California CA,Colorado CO,Connecticut CT,Delaware DE,Florida FL,Georgia GA,Hawaii HI,Idaho ID,Illinois IL,Indiana IN,Iowa IA,Kansas KS,Kentucky KY,Louisiana LA,Maine ME,Maryland MD,Massachusetts MA,Michigan MI,Minnesota MN,Mississippi MS,Missouri MO,Montana MT,Nebraska NE,Nevada NV,New Hampshire NH,New Jersey NJ,New Mexico NM,New York NY,North Carolina NC,North Dakota ND,Ohio OH,Oklahoma OK,Oregon OR,Pennsylvania PA,Rhode Island RI,South Carolina SC,South Dakota SD,Tennessee TN,Texas TX,Utah UT,Vermont VT,Virginia VA,Washington WA,West Virginia WV,Wisconsin WI,Wyoming WY'.split(',').map(x=>[x.slice(0,-3),x.slice(-2).toLowerCase()]));
+const HOME={Charlottesville:'va',Harrisonburg:'va',Blacksburg:'va',Radford:'va',Socorro:'nm',Albuquerque:'nm'};
+function wl(p){const a=(+p.lat).toFixed(4),o=(+p.lon).toFixed(4),st=ST[p.st]||(p.st?'':HOME[p.name]);
+ if(!p.us){const w=`https://www.windy.com/${a}/${o}`;return {now:w,hr:w,day:w}}
+ const n=`https://forecast.weather.gov/MapClick.php?lat=${a}&lon=${o}`;
+ return {now:n,hr:n+'&unit=0&lg=english&FcstType=graphical',day:st?`https://www.wunderground.com/forecast/us/${st}/${encodeURIComponent(p.name.toLowerCase().replace(/[.']/g,'').replace(/\s+/g,'-'))}`:n}}
+function block(p,n,fc){const W=wl(p);const c0=WX[pid(p)];if(!c0||Date.now()-c0.at>72e5)return `<div class="pl"><b>${esc(p.name)}</b>: ${c0?.bad||bad.has(pid(p))?'weather is unavailable right now':'loading'}</div>`;
+ const {w,al}=c0,c=w.current,d=w.daily,h=w.hourly,r=Math.round,i=Math.max(0,h.time.findIndex(t=>t.slice(0,13)==c.time.slice(0,13))),u=S.unit=='celsius'?'km/h':'mph',st=n>1?2:1,ct=n>1?6:12;
+ if(fc)return `<div class="pl"><table data-u="${esc(W.day)}"><tr><th><a href="${esc(W.day)}"><b>${esc(p.name)}</b></a></th><th>High</th><th>Low</th><th>Precip</th><th class="l">Sky</th></tr>`+d.time.slice(1,n>1?6:7).map((t,k)=>(k++,`<tr><td>${nice(t).slice(0,3)+' '+ +t.slice(8)}</td><td>${r(d.temperature_2m_max[k])}°</td><td>${r(d.temperature_2m_min[k])}°</td><td>${d.precipitation_probability_max[k]??0}%</td><td class="l">${sky(d.weather_code[k])}</td></tr>`)).join('')+'</table></div>';
+ return `<div class="pl"><div class="wn" data-u="${esc(W.now)}">${icon(c.weather_code,c.time>=d.sunrise[0]&&c.time<d.sunset[0])}<div><a href="${esc(W.now)}"><b>${esc(p.name)} ${r(c.temperature_2m)}° ${sky(c.weather_code)}</b></a>, high ${r(d.temperature_2m_max[0])}°, low ${r(d.temperature_2m_min[0])}°, ${d.precipitation_probability_max[0]??0}% precip<br>Feels ${r(c.apparent_temperature)}°, wind ${r(c.wind_speed_10m)} ${u}, humidity ${r(c.relative_humidity_2m)}%, sun ${hm(d.sunrise[0])} to ${hm(d.sunset[0])}</div></div>`
+ +(al===null?'':al.length?al.map(a=>`<div class="hot" data-u="${esc(W.now)}">${esc(a)}</div>`).join(''):'<div class="soft">No active alerts</div>')
+ +`<table data-u="${esc(W.hr)}"><tr><th><a href="${esc(W.hr)}">Hour</a></th><th>Temp</th>`+'<th>Precip</th><th>Wind</th><th class="l">Sky</th></tr>'+Array.from({length:ct},(_,k)=>i+st*(k+1)).filter(k=>h.time[k]).map(k=>`<tr><td>${hr(h.time[k])}</td><td>${r(h.temperature_2m[k])}°</td><td>${h.precipitation_probability[k]??0}%</td><td>${r(h.wind_speed_10m[k])}</td><td class="l">${sky(h.weather_code[k])}</td></tr>`).join('')+'</table></div>'}
+for(const i of ['wx','wf'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||e.target.closest('a')||String(getSelection()))return;window.open(b.dataset.u,'_blank','noopener')});
+let WX=get('wx')||{};const bad=new Set();
+function showWx(){const P=cur().p;$('wx').innerHTML=P.map(p=>block(p,P.length)).join('')||'Use Edit tab to add a city.';$('wf').innerHTML=P.map(p=>block(p,P.length,1)).join('');
+ $('tabs').innerHTML=S.tabs.map((t,i)=>{const x=t.p[0]&&WX[pid(t.p[0])],a=t.p.some(p=>WX[pid(p)]?.al?.length&&Date.now()-WX[pid(p)].at<72e5);return `<button role="tab" type="button" data-t="${i}" aria-selected="${i==S.tab}">${esc(t.n)}${x&&Date.now()-x.at<72e5?` ${Math.round(x.w.current.temperature_2m)}°`:''}${a?' (alert)':''}</button>`}).join('')+`<button role="tab" type="button" data-t="${S.tabs.length}" aria-selected="${inF()}">Finance</button>`;$('local').hidden=inF();$('fin').hidden=$('perFin').hidden=!inF();$('sc').hidden=inF();document.body.classList.toggle('f',inF())}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=+b.dataset.t;put('tab',S.tab);showWx();if(inF())finance();else{news();sports()}obits();$('tabs').children[S.tab].focus()};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)$('tabs').children[(S.tab+d+S.tabs.length+1)%(S.tabs.length+1)].click()};
+const js=async(u)=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+async function weather(){
+ showWx();const all=S.tabs.flatMap(t=>t.p),ids=new Set(all.map(pid));
+ await Promise.all([...ids].map(async id=>{if(WX[id]&&Date.now()-WX[id].at<FIVE)return;const p=all.find(p=>pid(p)==id),unit=S.unit;
+  const [w,a]=await Promise.allSettled([js(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&temperature_unit=${unit}&wind_speed_unit=${unit=='celsius'?'kmh':'mph'}&timezone=auto&forecast_days=7`),
+   p.us?js(`https://api.weather.gov/alerts/active?point=${(+p.lat).toFixed(4)},${(+p.lon).toFixed(4)}`):null]);
+  if(w.status!='fulfilled')bad.add(id);else{bad.delete(id);WX[id]={at:Date.now(),w:w.value,al:a.status!='fulfilled'?['Alerts could not be checked']:a.value?[...new Set(a.value.features.map(f=>f.properties.headline||f.properties.event))]:null}}
+  showWx()}));
+ for(const k in WX)if(Date.now()-WX[k].at>864e5)delete WX[k];put('wx',WX)}
+
+// Sports.  Scores from ESPN; UVA is scores only, and its sports stories are dropped from the local tabs.
+const inF=()=>S.tab==S.tabs.length;
+const uva=t=>!/hokies|virginia tech|jmu|james madison|dukes|radford|highlanders/i.test(t)&&(/\b(cavaliers|wahoos?|hoos)\b/i.test(t)||/\b(?<!west )virginia (football|(men's |women's )?basketball|baseball|lacrosse|soccer|softball|volleyball|wrestling)\b|\bvirginia\b.*\b(bowl|acc|ncaa)\b/i.test(t)||/\buva\b/i.test(t)&&/\b(basketball|football|baseball|softball|lacrosse|soccer|volleyball|wrestling|swimming|tennis|golf|rowing|field hockey|quarterback|ncaa|acc|recruit\w*|transfer portal|athletics|coach|falls? to|beats?|defeats?|routs?|upsets?|tops)\b/i.test(t));
+const FB='football/college-football',MB='basketball/mens-college-basketball',WB='basketball/womens-college-basketball',BB='baseball/college-baseball',AB='triple-a';
+const SPN={[FB]:'Football',[MB]:"Men's basketball",[WB]:"Women's basketball",[BB]:'Baseball',[AB]:'Triple-A baseball'},SS={[FB]:'FB',[MB]:'MBB',[WB]:'WBB',[BB]:'BSB',[AB]:'AAA'};
+const TEAMS=[{k:'VT',on:2,n:'Virginia Tech Hokies',y:'virginia-tech',q:'virginia+tech+hokies+when:4d',c:'#861f41',id:259,bb:132,fb:1,re:/hokies|virginia tech/i},{k:'JMU',on:0,n:'JMU Dukes',y:'james-madison',q:'jmu+dukes+when:7d',c:'#450084',id:256,bb:129,fb:1,re:/jmu|james madison|dukes/i},{k:'RU',on:2,n:'Radford Highlanders',y:'radford',q:'radford+highlanders+when:14d',c:'#b3101f',id:2515,bb:421,re:/highlanders|radford university|radford (men|women|basketball|baseball)/i},{k:'UVA',on:0,n:'UVA (scores only)',y:'virginia',c:'#555',id:258,bb:131,fb:1,lite:1},{k:'UNM',on:1,n:'New Mexico Lobos',y:'new-mexico',q:'new+mexico+lobos+when:7d',c:'#a50f2d',id:167,bb:104,fb:1,re:/\blobos?\b|\bunm\b/i},{k:'ISO',on:1,n:'Albuquerque Isotopes',c:'#3d3d3d',id:342,aaa:1,re:/isotopes/i}];
+const mine=()=>TEAMS.filter(t=>t.on==S.tab); // each local tab shows only its own schools
+const inSeason=l=>{const m=new Date().getMonth();return l==FB?m>=7||m==0:l==BB?m>=1&&m<=5:m>=10||m<=3};
+const LG=t=>t.aaa?[AB]:[t.fb&&FB,MB,t.k=='VT'&&WB,BB].filter(l=>l&&inSeason(l));
+let SC=get('sc')||{},SN=get('sn')||{},sBusy=false,sAgain=false;const sBad=new Map();
+const live=g=>g.s=='in',near=g=>live(g)||g.s=='pre'&&g.d<Date.now()+3e5&&g.d>Date.now()-216e5;
+function game(e,id){const c=e.competitions[0],me=c.competitors.find(x=>x.team.id==id),op=c.competitors.find(x=>x.team.id!=id);if(!me||!op)return null;const v=x=>x.score==null?null:x.score.displayValue??String(x.score),y=(c.status||e.status).type;
+ return {i:e.id,d:Date.parse(e.date),tv:e.timeValid!==false,s:y.state,x:y.shortDetail||y.description||'',done:!!y.completed,o:(c.neutralSite?'vs ':me.homeAway=='home'?'vs ':'at ')+(op.team.shortDisplayName||op.team.displayName),rk:op.curatedRank?.current<=25?op.curatedRank.current:0,a:v(me),b:v(op),w:me.winner,tv2:c.broadcasts?.[0]?.media?.shortName||'',l:e.links?.[0]?.href||''}}
+// The schedule feed has no score until a game is final, so games under way are read from the scoreboard feed.
+const GRP={[FB]:'&groups=80',[MB]:'&groups=50',[WB]:'&groups=50',[BB]:''};
+const etDay=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).replace(/-/g,'');
+let liveBad=false;
+async function liveScores(){const W=new Map();for(const t of mine())for(const l of LG(t)){const c=SC[t.k+l];for(const g of l==AB?[]:c?.g||[])if(near(g)){const k=l+'|'+etDay(g.d);if(!W.has(k))W.set(k,[]);W.get(k).push([g,l==BB?t.bb:t.id,c])}}
+ if(!W.size){liveBad=false;return false}
+ const R=await Promise.allSettled([...W].map(async([k,L])=>{const [l,d]=k.split('|'),j=await js(`https://site.api.espn.com/apis/site/v2/sports/${l}/scoreboard?dates=${d}&limit=400${GRP[l]}`);
+  for(const [g,id,c] of L){const e=(j.events||[]).find(e=>String(e.id)==String(g.i)),n=e&&game(e,id);if(!n)continue;for(const f of ['s','x','done','a','b','w'])g[f]=n[f];if(g.done)c.at=0}}));
+ liveBad=R.some(r=>r.status!='fulfilled');return true}
+// Isotopes come from MLB's feed, which also has live scores.  In the off-season it looks ahead to opening day.
+async function isotopes(k,id){const n=new Date(),m=n.getMonth(),y=n.getFullYear(),z=m>=8?new Date(y+1,3,10):m<3?new Date(y,3,10):new Date(+n+864e6);
+ const j=await js(`https://statsapi.mlb.com/api/v1/schedule?sportId=11&teamId=${id}&startDate=${key(new Date(+n-864e6))}&endDate=${key(z)}&hydrate=linescore`);let r='';
+ const g=(j.dates||[]).flatMap(d=>d.games||[]).map(e=>{const T=e.teams,home=T.home.team.id==id,me=home?T.home:T.away,op=home?T.away:T.home,st=e.status,s={Live:'in',Final:'post'}[st.abstractGameState]||'pre',L=e.linescore,done=s=='post'&&me.score!=null;
+  if(done&&me.leagueRecord)r=me.leagueRecord.wins+'-'+me.leagueRecord.losses;
+  return {i:String(e.gamePk),d:Date.parse(e.gameDate),tv:!st.startTimeTBD,s,x:s=='in'&&L?.currentInningOrdinal?`${(L.inningState||'').slice(0,3)} ${L.currentInningOrdinal}`:st.detailedState||'',done,o:(home?'vs ':'at ')+op.team.name,rk:0,a:me.score==null?null:String(me.score),b:op.score==null?null:String(op.score),w:me.isWinner,tv2:'',l:'https://www.milb.com/gameday/'+e.gamePk}});
+ SC[k]={at:Date.now(),r,st:'',g}}
+// Betting lines, one small request per game: ESPN's odds feed first, its game summary as backup.  Checked every 30 minutes;
+// the last pregame line stays up during the game.
+let OD=get('od2')||{};const odAt={};
+const upNext=()=>all4().filter(g=>live(g)||g.s=='pre'&&g.d>Date.now()-216e5).sort((a,b)=>live(b)-live(a)||a.d-b.d).slice(0,6);
+async function odds(){const now=Date.now(),G=upNext().filter(g=>g.s=='pre'&&g.lg!=AB&&g.lg!=BB&&g.d>now&&now-(odAt[g.i]||0)>17e5);if(!G.length)return false;
+ const pick=L=>(L||[]).find(x=>x&&x.details);
+ await Promise.all(G.map(async g=>{odAt[g.i]=now;let o=null,ok=false;
+  try{o=pick((await js(`https://sports.core.api.espn.com/v2/sports/${g.lg.replace('/','/leagues/')}/events/${g.i}/competitions/${g.i}/odds`)).items);ok=true}catch{}
+  if(!o)try{o=pick((await js(`https://site.api.espn.com/apis/site/v2/sports/${g.lg}/summary?event=${g.i}`)).pickcenter);ok=true}catch{}
+  if(ok&&!o)odAt[g.i]=now-11e5;if(o)OD[g.i]={t:o.details||'',u:o.overUnder??null,p:o.provider?.name||'',at:now};else if(ok)delete OD[g.i];else odAt[g.i]=now-14e5}));
+ for(const i in OD)if(now-OD[i].at>12096e5)delete OD[i];put('od2',OD);return true}
+const line=g=>{const o=OD[g.i];return !o?g.s=='pre'&&g.lg!=AB&&g.lg!=BB?'<span title="No line posted yet">–</span>':'':`<span title="Spread, ${esc(o.p)}">${esc(/^even$/i.test(o.t)?"Pick 'em":o.t)}</span>`};
+async function sched(t,l){if(l==AB)return isotopes(t.k+l,t.id);const id=l==BB?t.bb:t.id,k=t.k+l,o=SC[k],m=new Date().getMonth(),post=l==FB?m==11||m==0:l==BB?m>=4:m==2||m==3;
+ const b=`https://site.api.espn.com/apis/site/v2/sports/${l}/teams/${id}/schedule?seasontype=`;
+ const R=await Promise.allSettled([js(b+2),post?js(b+3):null]);if(R.every((r,i)=>r.status!='fulfilled'||i&&!r.value))throw 0;
+ const D=R.filter(r=>r.status=='fulfilled'&&r.value).map(r=>r.value),G=new Map();D.flatMap(d=>d.events||[]).forEach(e=>{const g=game(e,id);if(!g)return;const p=o?.g.find(x=>x.i==g.i);if(p&&(p.s!='pre'&&g.s=='pre'||g.s!='pre'&&g.a==null&&p.a!=null))for(const f of ['s','x','done','a','b','w'])g[f]=p[f];G.set(g.i,g)});
+ SC[k]={at:Date.now(),r:D.map(d=>d.team?.recordSummary).filter(Boolean).pop()||'',st:D.map(d=>d.team?.standingSummary).filter(Boolean).pop()||'',g:[...G.values()].sort((a,b)=>a.d-b.d)}}
+const JUNK=/box score|game highlights|how to watch|where to watch|tv channel|matchup|tickets|prediction|\bodds\b|game recap|score, results|play-by-play|live score/i; // auto-generated pages, not stories
+async function snews(force){const J=[],M=mine().filter(t=>!t.lite),now=Date.now();const gn=q=>`https://news.google.com/rss/search?q=${q}&hl=en-US&gl=US&ceid=US:en`;
+ for(const t of M)if(t.q)J.push(['g'+t.k,async()=>(await rss(gn(t.q))).filter(x=>!/espn/i.test(x.src)&&!JUNK.test(x.t)).slice(0,8).map(x=>({...x,k:t.k,n:x.src||'Google News'})),1]);
+ if(S.tab==2)J.push(['w7',async()=>(await rss('https://www.wdbj7.com/arc/outboundfeeds/rss/category/sports/?outputType=xml&size=20')).map(x=>({...x,n:'WDBJ7',k:M.find(t=>t.re.test(x.t))?.k})).filter(x=>x.k),1]);
+ if(S.tab==0)J.push(['jsn',async()=>(await pull('https://jmusportsnews.com/',1)).slice(0,10).map(x=>({...x,k:'JMU',n:'JMU Sports News'}))]);
+ for(const [i,n,u] of [[2,'Cardinal News','https://cardinalnews.org/category/sports/'],[2,'WFXR','https://www.wfxrtv.com/category/sports/'],[1,'KRQE','https://www.krqe.com/category/sports/']])if(i==S.tab)J.push([n,async()=>(await pull(u,1)).map(x=>({...x,n,k:M.find(t=>t.re.test(x.t))?.k})).filter(x=>x.k)]);
+ newsKeys=J.map(x=>x[0]);for(const k in SN)if(SN[k].L?.some(x=>x.n=='ESPN'))delete SN[k];const D=J.filter(([k,,r])=>!SN[k]||(force&&!r)||now-SN[k].at>(r?SN[k].bad?6e5:18e5:FIVE));if(!D.length)return;
+ await Promise.all(D.map(async([k,f])=>{try{SN[k]={at:Date.now(),L:await f()}}catch{SN[k]={at:Date.now(),L:SN[k]?.L||[],bad:1}}}));put('sn',SN)}
+let newsKeys=[];
+const team=k=>TEAMS.find(t=>t.k==k),tag=k=>`<span class="tag" style="background:${team(k).c}">${k}</span>`;
+const isDay=(d,n)=>key(new Date(d))==key(new Date(Date.now()+n*864e5));
+const clk=g=>g.tv?new Date(g.d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(':00','').replace(/\s?([AP])M/,(m,x)=>x.toLowerCase()):'TBD';
+const dt=d=>isDay(d,0)?'Today':isDay(d,1)?'Tmrw':new Date(d).toLocaleDateString('en-US',{month:'numeric',day:'numeric'});
+const all4=()=>mine().flatMap(t=>LG(t).flatMap(l=>(SC[t.k+l]?.g||[]).map(g=>({...g,k:t.k,lg:l,lite:t.lite}))));
+const YH={[FB]:'ncaaf',[MB]:'ncaab',[WB]:'ncaaw'};
+const lk=(g,h)=>{const t=team(g.k),u=g.lg==AB?url(g.l):YH[g.lg]?`https://sports.yahoo.com/${YH[g.lg]}/teams/${t.y}/schedule/`:'https://www.google.com/search?q='+encodeURIComponent(t.n.replace(/ \(.*/,'')+' baseball '+g.o);return u?`<a href="${esc(u)}">${h}</a>`:h};
+const opp=g=>esc((g.o.startsWith('at ')?'@ ':g.o.slice(0,3))+(g.rk?`#${g.rk} `:'')+g.o.slice(3));
+function res(g,s){return live(g)?`<b class="hot lv">${g.a==null?'Live':esc(g.a)+'-'+esc(g.b)}${s?'':' '+esc(g.x)}</b>`:g.done?`<b>${g.w?'W':+g.a==+g.b?'T':'L'}</b> ${esc(g.a)}-${esc(g.b)}`:g.s=='post'?esc(g.x):`${clk(g)}${g.tv2&&!s?' '+esc(g.tv2):''}`}
+function showSp(){if(inF())return;const M=mine();$('sH').textContent=M.filter(t=>!t.lite).map(t=>({VT:'Hokies',RU:'Highlanders',JMU:'Dukes',UNM:'Lobos',ISO:'Isotopes'}[t.k])).join(' and ')+' news';
+ const N=upNext(),nI=all4().find(g=>g.lg==AB&&g.s=='pre'&&g.d>Date.now()-216e5);if(nI&&!N.some(g=>g.lg==AB))N.push(nI);
+ $('nx').innerHTML=N.map(g=>`<tr class="${g.lite?'uv':''}${live(g)?' lvr':''}${g.lg==WB?' wb':''}"><td>${g.lite?`<b>${g.k}</b>`:tag(g.k)}</td><td class="l">${SS[g.lg]}</td><td class="o" title="${opp(g)}">${lk(g,opp(g))}</td><td class="li">${line(g)}</td><td class="${isDay(g.d,0)?'hot':''}">${live(g)?esc(g.x||'Live'):dt(g.d)}</td><td>${live(g)?res(g,1):res(g)}</td></tr>`).join('');
+ const Z=all4().filter(g=>g.done).sort((a,b)=>b.d-a.d),pick=Z.filter(g=>!g.lite||g.d>Date.now()-6048e5).slice(0,8);
+ $('lt').innerHTML=pick.map(g=>`<tr class="${g.lite?'uv':''}${g.lg==WB?' wb':''}"><td>${g.lite?`<b>${g.k}</b>`:tag(g.k)}</td><td class="l">${SS[g.lg]}</td><td class="o">${lk(g,opp(g))}</td><td>${dt(g.d)}</td><td>${res(g)}</td></tr>`).join('');
+ const LL=[FB,MB,WB,BB,AB].filter(l=>M.some(t=>LG(t).includes(l)));$('rc').innerHTML='<tr><th>Record</th>'+LL.map(l=>`<th>${SS[l]}</th>`).join('')+'</tr>'+mine().map(t=>`<tr class="${t.lite?'uv':''}"><td>${t.lite?`<b>${t.k}</b>`:tag(t.k)}</td>${LL.map(l=>`<td>${esc(SC[t.k+l]?.r||(l==AB&&t.aaa&&nI?'opens '+dt(nI.d):''))}</td>`).join('')}</tr>`).join('');
+ $('tm').innerHTML=mine().map(t=>`<div class="${t.lite?'uva':''}"><h3 style="background:${t.c}">${esc(t.n)}</h3><table>${LG(t).map(l=>{const c=SC[t.k+l];if(!c)return '';const P=c.g.filter(g=>g.s=='post').slice(t.lite?-2:-3),F=c.g.filter(g=>live(g)||g.s=='pre'&&g.d>Date.now()-216e5).slice(0,t.lite?1:3);
+  return `<tr class="s"><td colspan="3">${SPN[l]} ${esc(c.r)}${c.st&&!t.lite?`, ${esc(c.st)}`:''}</td></tr>`+[...P,...F].map(g=>({...g,k:t.k,lg:l})).map(g=>`<tr class="${g.lg==WB?'wb':''}" title="${esc(dt(g.d)+' '+opp(g)+' '+g.tv2)}"><td>${isDay(g.d,0)?'Today':new Date(g.d).toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</td><td class="o">${lk(g,opp(g))}</td><td>${res(g,1)}</td></tr>`).join('')}).join('')}</table></div>`).join('');
+ const seen=new Set();$('sN').innerHTML=Object.values(SN).flatMap(x=>x.L).filter(x=>{if(!M.some(t=>t.k==x.k&&!t.lite))return false;const q=x.t.toLowerCase();return url(x.l)&&!seen.has(q)&&seen.add(q)}).sort((a,b)=>b.d-a.d).slice(0,8).map(x=>`<li><span class="soft">${ago(x.d)}</span><span>${tag(x.k)} <a href="${esc(url(x.l))}">${esc(x.t)}</a> <i class="soft" style="font-style:normal;font-size:13px">${esc(x.n)}</i></span></li>`).join('');
+ const nb=newsKeys.filter(k=>SN[k]?.bad).length,sb=[...sBad.keys()].filter(k=>M.some(t=>k.startsWith(t.k+' ')));if(liveBad)sb.push('live scores');$('sErr').textContent=sBusy&&!all4().length?'Loading':sb.length||nb?'Not loading: '+[...sb,...(nb?[`${nb} news source${nb>1?'s':''}`]:[])].join(', '):'';}
+async function sports(force){if(inF())return;if(sBusy){sAgain=sAgain||force||1;showSp();return}sBusy=true;try{const now=Date.now();
+ // Live scores refresh every minute while the page is showing, everything else every 3 hours.
+ const J=mine().flatMap(t=>LG(t).map(l=>[t,l])).filter(([t,l])=>{const c=SC[t.k+l],n=t.k+' '+SS[l];if(force===true)return true;if(now-(sBad.get(n)||0)<FIVE)return false;return !c||now-c.at>(l==AB&&c.g.some(near)?5e4:FIVE)});
+ await Promise.all(J.map(async([t,l])=>{const n=t.k+' '+SS[l];try{await sched(t,l);sBad.delete(n)}catch{sBad.set(n,Date.now())}}));
+ const lv=!document.hidden&&await liveScores();if(J.length||lv){put('sc',SC);showSp()}
+ if(!document.hidden&&await odds())showSp();
+ await snews(force===true)}finally{sBusy=false;if(sAgain){const a=sAgain;sAgain=false;sports(a===true)}else showSp()}}
+$('sRef').onclick=()=>sports(true);
+$('sAll').onclick=()=>{const h=$('tm').hidden=!$('tm').hidden;$('sAll').textContent=h?'All scores':'Fewer scores';$('sAll').setAttribute('aria-expanded',!h)};
+
+// Finance.  TradingView panels are sandboxed frames, loaded only when this tab opens.
+const dark=matchMedia('(prefers-color-scheme: dark)'),shown={};
+function tv(id,kind,h,c){const u=`https://www.tradingview-widget.com/embed-widget/${kind}/?locale=en#`+encodeURIComponent(JSON.stringify({...c,width:'100%',height:h,colorTheme:dark.matches?'dark':'light',isTransparent:true,locale:'en'}));
+ if(shown[id]===u)return;shown[id]=u;const f=document.createElement('iframe');f.src=u;f.height=h;f.title=kind.replace(/-/g,' ')+' from TradingView';$(id).replaceChildren(f)}
+function frames(){
+ tv('tvS','advanced-chart',400,{symbol:'FOREXCOM:SPXUSD',interval:'D',range:'6M',style:'1',theme:dark.matches?'dark':'light',timezone:'America/New_York',hide_side_toolbar:true,allow_symbol_change:false,save_image:false});
+ for(const [i,y] of [['tvA','FOREXCOM:SPXUSD'],['tvD','FOREXCOM:DJI'],['tvX','FOREXCOM:NSXUSD'],['tvR','AMEX:IWM']])tv(i,'mini-symbol-overview',197,{symbol:y,dateRange:'1D'});
+const G=[...new Set(S.syms.map(x=>x[0]))];
+ tv('tvQ','market-quotes',Math.min(620,60+G.length*34+S.syms.length*36),{showSymbolLogo:false,symbolsGroups:G.map(n=>({name:n,symbols:S.syms.filter(x=>x[0]==n).map(x=>({name:x[1],displayName:x[2]||x[1]}))}))});
+ tv('tvC','mini-symbol-overview',220,{symbol:S.chart,dateRange:'12M'});tv('tvE','events',300,{importanceFilter:'0,1',countryFilter:'us'});tv('tvN','timeline',340,{feedMode:'market',market:'stock',displayMode:'compact'})}
+$('symF').onsubmit=e=>{e.preventDefault();const v=$('sym').value.trim().toUpperCase();if(!/^[A-Z0-9:._!-]+$/.test(v))return;S.chart=v;save('chart');$('sym').value='';frames()};
+$('finEd').onclick=()=>{open();$('sSym').focus()};
+$('sSym').onchange=e=>{S.syms=e.target.value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(l=>l[1]).map(l=>[l[0]||'Watchlist',l[1].toUpperCase(),l[2]||l[1]]);save('syms');frames()};
+dark.addEventListener('change',()=>{if(inF())frames()});
+let FN=get('fn')||{};
+function showFin(){const f=FN.fed?.L||[],x=FN.fx?.r||{},row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td class="soft">${c}</td></tr>`;
+ $('rates').innerHTML=f.map(r=>row(esc({EFFR:'Fed funds (EFFR)',SOFR:'SOFR'}[r.t]||r.t),(+r.v).toFixed(2)+'%',esc(nice(r.d)))).join('')+(FN.fed?.bad?row('Fed rates','','not loading'):'')
+ +[['CLP',1],['EUR',4],['GBP',4],['CAD',4],['JPY',1]].filter(([c])=>x[c]).map(([c,n])=>row(`<a href="https://www.xe.com/currencycharts/?from=USD&amp;to=${c}" title="Rate history">USD to ${c}</a>`,(+x[c]).toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}),esc(FN.fx.d))).join('')+(FN.fx?.bad?row('Currency','','not loading'):'');
+ $('wolf').innerHTML=(FN.wolf?.L||[]).map(p=>`<li><a href="${esc(url(p.l))}">${esc(p.t)}</a> <span class="soft">${ago(p.d)}</span></li>`).join('')||(FN.wolf?.bad?'Not loading':'')}
+async function finance(){frames();showFin();register();const J={
+ fed:async()=>({L:(await js('https://markets.newyorkfed.org/api/rates/all/latest.json')).refRates.filter(r=>['EFFR','SOFR'].includes(r.type)).map(r=>({t:r.type,v:r.percentRate,d:r.effectiveDate}))}),
+ fx:async()=>{const j=await js('https://open.er-api.com/v6/latest/USD');return {r:j.rates,d:new Date(j.time_last_update_unix*1e3).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})}},
+ wolf:async()=>({L:(await pull('https://wolfstreet.com/')).slice(0,5)})};
+ await Promise.all(Object.entries(J).map(async([k,f])=>{const o=FN[k];if(o&&Date.now()-o.at<(o.bad?6e4:k=='fx'?36e5:FIVE))return;try{FN[k]={...await f(),at:Date.now()}}catch{FN[k]={...o,at:Date.now(),bad:1}}showFin()}));put('fn',FN)}
+
+// News comes from each site's public WordPress feed.
+const text=h=>new DOMParser().parseFromString(String(h),'text/html').body.textContent.trim();
+const obit=t=>/^[A-Z][\w'’.-]+( [JS]r\.?)?,( ["“(]?[A-Z][\w'’.-]*[)"”]?,?){1,6}$/.test(t);
+const ago=t=>{const m=Math.max(0,(Date.now()-t)/6e4);return m<60?Math.round(m)+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'};
+let NW=get('news')||{};
+const NOOBIT={'nrvnews.com':14,'montcova.com':179}; // obituary categories left out of these sites' news
+// TV stations: RSS, which a page can't read directly, so rss2json.com converts it.
+const isRss=u=>/\/rss([\/?]|$)|\.(rss|xml)(\?|$)/.test(u);
+async function rss(u){const j=await js('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u)),g=/news\.google\./.test(u);if(j.status!='ok')throw 0;
+ const L=(j.items||[]).map(p=>({t:text(p.title),l:p.link,d:Date.parse(p.pubDate.replace(' ','T')+'Z')})).map(p=>{if(!g)return p;const m=/^(.*) - ([^-]+)$/.exec(p.t);return m?{...p,t:m[1],src:m[2]}:{...p,src:''}})
+  .filter(p=>p.t&&p.d>Date.now()-12096e5&&!uva(p.t)&&!(g&&/^site$|forecast|^charlottesville weather/i.test(p.t)));if(!L.length)throw 0;return L}
+async function pull(u,all,ob){if(isRss(u))return rss(u);const x=new URL(url(u)),b=x.origin+'/wp-json/wp/v2/',c=x.pathname.split('/').filter(Boolean).pop(),sec=/^\/news\/sections\//.test(x.pathname);let q=''; // Saga radio sites keep news under /news/sections/
+ if(c){const r=await js(b+(sec?'sections':'categories')+'?_fields=id&slug='+encodeURIComponent(c));if(!r.length)throw 0;q=(sec?'&sections=':'&categories=')+r[0].id}else if(NOOBIT[x.hostname])q='&categories_exclude='+NOOBIT[x.hostname];
+ return (await js(b+(sec?'news':'posts')+'?per_page=20&_fields=title,link,date_gmt'+q)).map(p=>({t:text(p.title.rendered),l:p.link,d:Date.parse(p.date_gmt+'Z')})).filter(p=>p.t&&(ob||!obit(p.t)&&!uva(p.t))).slice(0,all?20:8)}
+function showNews(){const T=cur(),L=T.s.flatMap(([n,u])=>(NW[u]?.L||[]).slice(0,T.s.length>4?6:8).map(x=>({...x,n}))).sort((a,b)=>b.d-a.d).filter((x,i,A)=>A.findIndex(y=>y.t.toLowerCase()==x.t.toLowerCase())==i);
+ $('news').innerHTML=L.map(x=>`<li><span class="soft">${ago(x.d)}</span><span><a href="${esc(url(x.l))}">${esc(x.t)}</a> <i class="soft">${esc(x.n)}</i></span></li>`).join('');
+ const f=T.s.filter(([,u])=>NW[u]?.bad);$('nErr').innerHTML=(T.s.some(([,u])=>!NW[u])?'Loading.  ':'')+(f.length?'Not loading: '+f.map(([n,u])=>isRss(u)?esc(n):`<a href="${esc(url(u))}">${esc(n)}</a>`).join(', '):'')}
+async function news(force){if(inF())return;const T=cur();showNews();
+ await Promise.all(T.s.map(async([n,u])=>{const o=NW[u];if(!force&&o&&Date.now()-o.at<(isRss(u)?o.bad?6e5:18e5:o.bad?6e4:FIVE))return;
+  try{NW[u]={at:Date.now(),L:await pull(u)}}catch{NW[u]={at:Date.now(),L:o?.L||[],bad:1}}showNews()}));
+ for(const k in NW)if(!S.tabs.some(t=>t.s.some(s=>s[1]==k)))delete NW[k];put('news',NW)}
+$('ref').onclick=()=>{news(true);obits(true)};
+// Obituaries, Southwest VA tab only.  The same person in two papers becomes one line with both links.
+const OB=[['NRV News','https://nrvnews.com/category/obituaries/'],['PC Patriot','https://pcpatriot.com/category/obituaries/'],['News Messenger','https://montcova.com/category/nm-obituaries/']];
+let OC=get('ob')||{};
+const person=t=>{const [a,b,...c]=t.split(',').map(x=>x.trim()).filter(Boolean);return !b||/^(jr|sr|i{2,3}|iv)\b/i.test(b)?t:[b,a,...c].join(' ')};
+const words=t=>new Set(t.toLowerCase().replace(/["“”().,]/g,' ').split(/\s+/).filter(Boolean));
+function showObits(){$('obS').hidden=S.tab!=2;if(S.tab!=2)return;const L=[];
+ for(const x of OB.flatMap(([n])=>(OC[n]?.L||[]).map(x=>({...x,n,t:person(x.t)}))).sort((a,b)=>b.d-a.d)){const w=words(x.t),m=w.size>1&&L.find(y=>{if(Math.abs(y.d-x.d)>6048e5||y.p.some(z=>z.n==x.n))return false;const [a,b]=w.size<y.w.size?[w,y.w]:[y.w,w];return a.size>1&&[...a].every(k=>b.has(k))});
+  if(m){m.p.push(x);if(w.size>m.w.size){m.t=x.t;m.w=w}}else L.push({d:x.d,t:x.t,w,p:[x]})}
+ $('obs').innerHTML=L.slice(0,24).map(y=>`<li><span class="soft">${new Date(y.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><span><a href="${esc(url(y.p[0].l))}">${esc(y.t)}</a> ${y.p.map((x,i)=>i?`<a class="soft" href="${esc(url(x.l))}">${esc(x.n)}</a>`:`<span class="soft">${esc(x.n)}</span>`).join(', ')}</span></li>`).join('');
+ const f=OB.filter(([n])=>OC[n]?.bad);$('oErr').innerHTML=(OB.some(([n])=>!OC[n])?'Loading.  ':'')+(f.length?'Not loading: '+f.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(', '):'')}
+async function obits(force){showObits();if(S.tab!=2)return;
+ await Promise.all(OB.map(async([n,u])=>{const o=OC[n];if(!force&&o&&Date.now()-o.at<(o.bad?6e4:FIVE))return;
+  try{OC[n]={at:Date.now(),L:await pull(u,1,1)}}catch{OC[n]={at:Date.now(),L:o?.L||[],bad:1}}showObits()}));put('ob',OC)}
+
+const showFr=L=>$('fr').innerHTML=L.map(x=>`<li><span class="soft">${esc(nice(x.publication_date).slice(5))}</span><a href="${esc(url(x.html_url))}" title="${esc(x.title)}">${esc(x.type)}: ${esc(x.title)}</a></li>`).join('');
+async function register(){const c=get('fr'),age=c?Date.now()-c.at:1/0;if(c)showFr(c.L);else $('fr').textContent='Loading';if(age<FIVE)return;
+ try{const r=await js('https://www.federalregister.gov/api/v1/documents.json?per_page=6&order=newest&conditions[agencies][]=national-science-foundation&conditions[agencies][]=management-and-budget-office&fields[]=title&fields[]=html_url&fields[]=publication_date&fields[]=type');showFr(r.results);put('fr',{at:Date.now(),L:r.results})}
+ catch{if(!c)$('fr').textContent='Federal Register is unavailable right now.'}}
+
+$('sFy').innerHTML=MON.map((m,i)=>`<option value="${i}">${m} 1</option>`).join('');
+const places=()=>$('sPl').innerHTML=cur().p.map((p,i)=>`<div>${esc(p.name)} <button type="button" data-i="${i}" aria-label="Remove ${esc(p.name)}">Remove</button></div>`).join('');
+const setTabs=()=>{save('tabs');showWx()};
+$('sPl').onclick=e=>{const b=e.target.closest('button');if(b){cur().p.splice(b.dataset.i,1);setTabs();places()}};
+$('sTab').oninput=e=>{cur().n=e.target.value;setTabs()};
+$('sNews').onchange=e=>{cur().s=e.target.value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(l=>url(l[1])).map(l=>[l[0]||l[1],url(l[1])]);save('tabs');news()};
+const open=()=>{$('perTab').hidden=inF();$('perFin').hidden=!inF();$('sSym').value=S.syms.map(x=>x.join(' | ')).join('\n');$('sTab').value=cur().n;places();$('sNews').value=cur().s.map(x=>x.join(' | ')).join('\n');$('sCity').value='';$('sUnit').value=S.unit;$('sFy').value=S.fy;$('hits').textContent='';$('dlg').showModal()};
+$('set').onclick=$('loc').onclick=open;$('close').onclick=()=>$('dlg').close();
+$('sUnit').onchange=e=>{S.unit=e.target.value;save('unit');weather()};
+$('sFy').onchange=e=>{S.fy=+e.target.value;save('fy');dates()};
+$('sCity').onchange=async e=>{const [c,st]=e.target.value.split(',').map(s=>s.trim());if(!c)return;$('hits').textContent='Searching';
+ try{const r=await js('https://geocoding-api.open-meteo.com/v1/search?count=20&name='+encodeURIComponent(c));
+  let R=r.results||[];if(st&&st.length>2)R=R.filter(x=>[x.admin1,x.country].join().toLowerCase().includes(st.toLowerCase()));R=R.slice(0,8);
+  $('hits').textContent=R.length?'':'No match.  Try just the city name.';
+  R.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=[x.name,x.admin1,x.country].filter(Boolean).join(', ');
+   b.onclick=()=>{cur().p.push({name:x.name,lat:x.latitude,lon:x.longitude,us:x.country_code=='US',st:x.admin1});setTabs();places();$('sCity').value='';$('hits').textContent='Added.';weather()};$('hits').append(b)});
+ }catch{$('hits').textContent='Could not reach the location service.'}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='homepage-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());
+ if(!Array.isArray(d.todos)||!Array.isArray(d.tabs)||!d.tabs.length||'syms' in d&&!Array.isArray(d.syms)||!d.tabs.every(t=>Array.isArray(t.p)&&Array.isArray(t.s)))throw 0;
+ for(const k in DEF)if(k in d){S[k]=d[k];save(k)}all();$('dlg').close()}catch{$('msg').textContent='That file is not a homepage backup.'}};
+
+function all(){clock();todos();if($('notes').value!==S.notes)$('notes').value=S.notes;$('engine').value=S.engine;weather();news();obits();sports();if(inF())finance()}
+addEventListener('storage',e=>{const k=e.key?.slice(5);if(!(k in DEF)||k=='tab')return;load(k);all()}); // keeps open tabs in step
+all();setInterval(clock,2e3);setInterval(()=>{if(!document.hidden)sports()},6e4);
+const tick=async()=>{if(document.hidden)return;await Promise.allSettled([weather(),news(),obits(),sports(),inF()?finance():null]);$('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+setTimeout(tick,5e3);setInterval(tick,3e5);document.addEventListener('visibilitychange',tick);
+}
+</script>
+</body>
+</html>

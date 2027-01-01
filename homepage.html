@@ -309,7 +309,10 @@ const all4=()=>mine().flatMap(t=>LG(t).flatMap(l=>(SC[t.k+l]?.g||[]).map(g=>({..
 const YH={[FB]:'ncaaf',[MB]:'ncaab',[WB]:'ncaaw'};
 const lk=(g,h)=>{const t=team(g.k),u=g.lg==AB?url(g.l):YH[g.lg]?`https://sports.yahoo.com/${YH[g.lg]}/teams/${t.y}/schedule/`:'https://www.google.com/search?q='+encodeURIComponent(t.n.replace(/ \(.*/,'')+' baseball '+g.o);return u?`<a href="${esc(u)}">${h}</a>`:h};
 const opp=g=>esc((g.o.startsWith('at ')?'@ ':g.o.slice(0,3))+(g.rk?`#${g.rk} `:'')+g.o.slice(3));
-function res(g,s){return live(g)?`<b class="hot lv">${g.a==null?'Live':esc(g.a)+'-'+esc(g.b)}${s?'':' '+esc(g.x)}</b>`:g.done?`<b>${g.w?'W':+g.a==+g.b?'T':'L'}</b> ${esc(g.a)}-${esc(g.b)}`:g.s=='post'?esc(g.x):`${clk(g)}${g.tv2&&!s?' '+esc(g.tv2):''}`}
+// A score opens that one game: MiLB's page for the Isotopes, a Google search (its score card) for the schools.
+const gl=g=>g.lg==AB?url(g.l):'https://www.google.com/search?q='+encodeURIComponent(`${team(g.k).n.replace(/ \(.*/,'')} vs ${g.o.slice(3)} ${SPN[g.lg].toLowerCase()} score ${new Date(g.d).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`);
+function res(g,s){const h=res0(g,s),u=(live(g)||g.done)&&gl(g);return u?`<a class="sl" href="${esc(u)}" title="Game details">${h}</a>`:h}
+function res0(g,s){return live(g)?`<b class="hot lv">${g.a==null?'Live':esc(g.a)+'-'+esc(g.b)}${s?'':' '+esc(g.x)}</b>`:g.done?`<b>${g.w?'W':+g.a==+g.b?'T':'L'}</b> ${esc(g.a)}-${esc(g.b)}`:g.s=='post'?esc(g.x):`${clk(g)}${g.tv2&&!s?' '+esc(g.tv2):''}`}
 function showSp(){if(inF())return;const M=mine();$('sH').textContent=M.filter(t=>!t.lite).map(t=>({VT:'Hokies',RU:'Highlanders',JMU:'Dukes',UNM:'Lobos',ISO:'Isotopes'}[t.k])).join(' and ')+' news';
  const N=upNext(),nI=all4().find(g=>g.lg==AB&&g.s=='pre'&&g.d>Date.now()-216e5);if(nI&&!N.some(g=>g.lg==AB))N.push(nI);
  $('nx').innerHTML=N.map(g=>`<tr class="${g.lite?'uv':''}${live(g)?' lvr':''}${g.lg==WB?' wb':''}"><td>${g.lite?`<b>${g.k}</b>`:tag(g.k)}</td><td class="l">${SS[g.lg]}</td><td class="o" title="${opp(g)}">${lk(g,opp(g))}</td><td class="li">${line(g)}</td><td class="${isDay(g.d,0)?'hot':''}">${live(g)?esc(g.x||'Live'):dt(g.d)}</td><td>${live(g)?res(g,1):res(g)}</td></tr>`).join('');

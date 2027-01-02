@@ -236,7 +236,8 @@ function showWx(){const P=cur().p;$('wx').innerHTML=P.map(p=>block(p,P.length)).
  $('tabs').innerHTML=S.tabs.map((t,i)=>{const x=t.p[0]&&WX[pid(t.p[0])],a=t.p.some(p=>WX[pid(p)]?.al?.length&&Date.now()-WX[pid(p)].at<72e5);return `<button role="tab" type="button" data-t="${i}" aria-selected="${i==S.tab}">${esc(t.n)}${x&&Date.now()-x.at<72e5?` ${Math.round(x.w.current.temperature_2m)}°`:''}${a?' (alert)':''}</button>`}).join('')+`<button role="tab" type="button" data-t="${S.tabs.length}" aria-selected="${inF()}">Finance</button>`;$('local').hidden=inF();$('fin').hidden=$('perFin').hidden=!inF();$('sc').hidden=inF();document.body.classList.toggle('f',inF())}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tab=+b.dataset.t;put('tab',S.tab);showWx();if(inF())finance();else{news();sports()}obits();$('tabs').children[S.tab].focus()};
 $('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)$('tabs').children[(S.tab+d+S.tabs.length+1)%(S.tabs.length+1)].click()};
-const js=async(u)=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+let okAt=get('ok')||0; // last time any feed actually answered
+const js=async(u)=>{const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(2e4)});if(!r.ok)throw 0;const j=await r.json();okAt=Date.now();return j};
 async function weather(){
  showWx();const all=S.tabs.flatMap(t=>t.p),ids=new Set(all.map(pid));
  await Promise.all([...ids].map(async id=>{if(WX[id]&&Date.now()-WX[id].at<FIVE)return;const p=all.find(p=>pid(p)==id),unit=S.unit;
@@ -424,9 +425,20 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
 
 function all(){clock();todos();if($('notes').value!==S.notes)$('notes').value=S.notes;$('engine').value=S.engine;weather();news();obits();sports();if(inF())finance()}
 addEventListener('storage',e=>{const k=e.key?.slice(5);if(!(k in DEF)||k=='tab')return;load(k);all()}); // keeps open tabs in step
-all();setInterval(clock,2e3);setInterval(()=>{if(!document.hidden)sports()},6e4);
-const tick=async()=>{if(document.hidden)return;await Promise.allSettled([weather(),news(),obits(),sports(),inF()?finance():null]);$('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
-setTimeout(tick,5e3);setInterval(tick,3e5);document.addEventListener('visibilitychange',tick);
+const stamp=()=>{if(okAt)$('upd').textContent='Updated '+(isDay(okAt,0)?'':new Date(okAt).toLocaleDateString('en-US',{weekday:'short'})+' ')+new Date(okAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};
+const tick=async f=>{if(document.hidden&&f!==1)return;await Promise.allSettled([weather(),news(),obits(),sports(),inF()?finance():null]);put('ok',okAt);stamp()};
+// Opening the page or waking the computer often beats the network coming up.  Forget any earlier failures, load
+// everything, then retry whatever failed after 5, 15 and 40 seconds.
+const fails=()=>[NW,SN,OC,FN].flatMap(o=>Object.values(o)).filter(x=>x?.bad),wait=t=>new Promise(r=>setTimeout(r,t));
+const unfail=()=>{fails().forEach(x=>x.at=0);sBad.clear();for(const k in odAt)delete odAt[k]};
+let fAt=0,fBusy=false;
+async function fresh(){if(fBusy)return;fBusy=true;fAt=Date.now();try{unfail();await tick(1);
+ for(const t of [5e3,1e4,25e3]){await wait(t);if(!fails().length&&!sBad.size&&!bad.size&&!liveBad)break;unfail();await tick(1)}}finally{fBusy=false;fAt=Date.now()}}
+clock();todos();$('notes').value=S.notes;$('engine').value=S.engine;stamp();fresh();
+let beat=Date.now();setInterval(()=>{const n=Date.now(),slept=n-beat>3e4;beat=n;clock();if(slept&&!document.hidden)fresh()},2e3); // a long gap means the computer was asleep
+setInterval(()=>{if(!document.hidden)sports()},6e4);setInterval(tick,3e5);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Date.now()-fAt>FIVE?fresh():tick()});
+addEventListener('online',fresh);addEventListener('pageshow',e=>{if(e.persisted)fresh()});
 }
 </script>
 </body>
